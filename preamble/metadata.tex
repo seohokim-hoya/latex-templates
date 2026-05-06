@@ -1,0 +1,11 @@
+% Applies \Doc* macros (defined in main.tex) to page headers/footers and \maketitle.
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{(\DocSemester) \DocType}
+\fancyhead[L]{\DocCourse}
+\fancyfoot[L]{\DocInstitution}
+\fancyfoot[C]{\thepage}
+\fancyfoot[R]{\DocStudentID\ \DocAuthor}
+
+\title{\huge\textbf{\DocTitle}}
+\author{\DocStudentID\ \DocAuthor}

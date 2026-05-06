@@ -1,0 +1,33 @@
+\section{Example Interaction}
+
+\begin{myNote}
+	The following interaction is illustrative. The exact visual layout may differ in the final implementation.
+\end{myNote}
+
+The program starts and displays:
+
+\begin{lstlisting}
+=== 2048-CLI ===
+Select board size:
+  1) 2x2   (Best: 0)
+  2) 4x4   (Best: 0)
+  3) 8x8   (Best: 0)
+  4) 16x16 (Best: 0)
+> _
+\end{lstlisting}
+
+The user presses \texttt{2}.
+A $4{\times}4$ board is created, two tiles are placed, and the following is rendered:
+
+\begin{lstlisting}
+Score: 0   Best: 0
+.  .  .  2
+.  .  .  .
+.  4  .  .
+.  .  .  .
+[W/A/S/D] Move  [R] Restart  [Q] Quit
+\end{lstlisting}
+
+The user presses \texttt{A} (slide left).
+Tiles move left; a new tile appears in a random empty cell.
+The updated board and score are displayed.

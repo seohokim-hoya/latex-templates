@@ -1,0 +1,62 @@
+% ---- Colors ----
+% \definecolor{color}{RGB}{180, 180, 180}
+
+% ---- hyperref: no colored borders, but inline \href / \url show blue underline ----
+\hypersetup{
+	colorlinks=false,
+	pdfborder={0 0 0}
+}
+
+\let\OriginalHref\href
+\renewcommand{\href}[2]{%
+	\OriginalHref{#1}{\textcolor{blue}{\uline{#2}}}%
+}
+
+\let\OriginalUrl\url
+\renewcommand{\url}[1]{%
+	\href{#1}{\textcolor{blue}{\uline{\nolinkurl{#1}}}}%
+}
+
+% ---- Code Listings ----
+\lstset{
+	basicstyle=\ttfamily\small,
+	backgroundcolor=\color{gray!10},
+	frame=single,
+	framerule=0pt,
+	breaklines=true
+}
+
+% ---- Theorem-like Environments ----
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{definition}{Definition}
+\newtheorem*{lemma}{Lemma}
+\newtheorem*{claim}{\textbf{Claim}}
+
+% ---- mdframed: default left-bordered box style ----
+\global\mdfdefinestyle{defaultStyle}{
+	topline=false, bottomline=false, rightline=false,
+	leftline=true,
+	linewidth=3pt,
+	backgroundcolor=white,
+	frametitleaboveskip=10pt,
+	frametitlebelowskip=0pt,
+	frametitlealignment=\raggedright,
+	innerleftmargin=12pt, innerrightmargin=12pt,
+	innertopmargin=5pt, innerbottommargin=12pt,
+	skipabove=15pt, skipbelow=15pt,
+	nobreak=true,
+}
+
+\newenvironment{myNote}{
+	\begin{mdframed}[
+			style=defaultStyle,
+			linecolor=gray,
+			backgroundcolor=gray!8,
+			innertopmargin=7pt,
+			frametitle={\textbf{\color{gray}Note}}
+		]
+		\setlength{\parindent}{0pt}
+		\setlength{\parskip}{5pt}
+		}{
+	\end{mdframed}
+}
